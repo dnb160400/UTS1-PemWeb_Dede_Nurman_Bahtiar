@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/6f678b4d38.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="slide.css">
+    <title>Menu — Janji Manis Coffee Kita</title>
+</head>
+<body>
+
+    <nav>
+        <div class="navbar">
+            <a href="index.html" class="back-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Kembali</span>
+            </a>
+            <a href="index.html" class="brand">JANJI<span>MANIS<span>Coffee KITA</span></a>
+            <a href="cart.html" class="cart-btn" aria-label="Keranjang">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <section class="menu-section">
+
+        <div class="page-header">
+            <p class="eyebrow">Pilihan Kami</p>
+            <h1>Menu Unggulan</h1>
+        </div>
+
+        <div class="cards-grid" id="cards-grid">
+
+            <div class="card" data-name="Espresso" data-price="25000">
+                <div class="card-img-wrap">
+                    <img src="gambar/espresso.jpeg" alt="Espresso">
+                    <span class="card-tag">Hot</span>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>Espresso</h3>
+                        <p class="card-desc">Kopi pekat murni tanpa campuran</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">Rp 25.000</span>
+                        <button class="add-btn" onclick="addToCart(this)">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-name="Duo Espresso" data-price="30000">
+                <div class="card-img-wrap">
+                    <img src="gambar/double espresso.jpeg" alt="Duo Espresso">
+                    <span class="card-tag">Hot</span>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>Duo Espresso</h3>
+                        <p class="card-desc">Dua shot espresso untuk tenaga ekstra</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">Rp 30.000</span>
+                        <button class="add-btn" onclick="addToCart(this)">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-name="Latte" data-price="33000">
+                <div class="card-img-wrap">
+                    <img src="gambar/latte.jpeg" alt="Latte">
+                    <span class="card-tag card-tag--iced">Iced</span>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>Latte</h3>
+                        <p class="card-desc">Espresso lembut dengan susu steamed</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">Rp 33.000</span>
+                        <button class="add-btn" onclick="addToCart(this)">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-name="Macchiato" data-price="33000">
+                <div class="card-img-wrap">
+                    <img src="gambar/macchiato.png" alt="Macchiato">
+                    <span class="card-tag">Hot</span>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>Macchiato</h3>
+                        <p class="card-desc">Espresso dengan sentuhan busa susu</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">Rp 33.000</span>
+                        <button class="add-btn" onclick="addToCart(this)">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-name="Americano" data-price="38000">
+                <div class="card-img-wrap">
+                    <img src="gambar/americano.jpg" alt="Americano">
+                    <span class="card-tag card-tag--iced">Iced</span>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>Americano</h3>
+                        <p class="card-desc">Espresso diencerkan dengan air panas</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">Rp 38.000</span>
+                        <button class="add-btn" onclick="addToCart(this)">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-name="Cappuccino" data-price="28000">
+                <div class="card-img-wrap">
+                    <img src="gambar/cappuccino.jpeg" alt="Cappuccino">
+                    <span class="card-tag">Hot</span>
+                </div>
+                <div class="card-body">
+                    <div>
+                        <h3>Cappuccino</h3>
+                        <p class="card-desc">Perpaduan sempurna kopi dan foam susu</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-price">Rp 28.000</span>
+                        <button class="add-btn" onclick="addToCart(this)">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TOAST NOTIF -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-check"></i>
+        <span id="toast-msg">Ditambahkan ke keranjang</span>
+    </div>
+
+    <script>
+        let count = 0;
+        function addToCart(btn) {
+            const card = btn.closest('.card');
+            const name = card.dataset.name;
+            count++;
+            document.querySelector('.cart-count').textContent = count;
+            document.getElementById('toast-msg').textContent = name + ' ditambahkan ke keranjang';
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+    </script>
+
+</body>
+</html>

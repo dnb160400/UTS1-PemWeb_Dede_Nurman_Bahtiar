@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/6f678b4d38.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>Janji Manis — Coffee Kita</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream: #F5EFE4;
+            --cream-dark: #EDE3D0;
+            --brown-deep: #2C1A0E;
+            --brown-mid: #6B3F1C;
+            --brown-light: #A0623A;
+            --gold: #C89A5A;
+            --gold-light: #E8C990;
+            --white: #FDFAF6;
+            --text-dark: #1A1008;
+            --text-muted: #7A6350;
+            --nav-h: 70px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(253, 250, 246, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(168, 120, 68, 0.15);
+            height: var(--nav-h);
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 100%;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logonav img {
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .logonav-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--brown-deep);
+            letter-spacing: 0.02em;
+        }
+
+        .logonav-text span { color: var(--gold); }
+
+        ul.nav {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        ul.nav li a {
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        ul.nav li a:hover { color: var(--brown-deep); }
+
+        .simbol {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .simbol a {
+            color: var(--brown-mid);
+            font-size: 1.1rem;
+            text-decoration: none;
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .simbol a:hover {
+            background: var(--cream-dark);
+            color: var(--brown-deep);
+        }
+
+        /* ── HERO ── */
+        #deskrip {
+            min-height: 100vh;
+            background: var(--brown-deep);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #deskrip::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 70% 60% at 50% 30%, rgba(168, 98, 38, 0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 70%, rgba(200, 154, 90, 0.1) 0%, transparent 60%);
+        }
+
+        .hero-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        #deskrip h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 10vw, 8rem);
+            font-weight: 700;
+            color: var(--cream);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        #deskrip h1 .manis {
+            color: var(--gold);
+            font-style: italic;
+            display: block;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        #deskrip h2 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 400;
+            color: rgba(245, 239, 228, 0.65);
+            max-width: 600px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .hero-cta {
+            margin-top: 3rem;
+            position: relative;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--brown-deep);
+            padding: 0.85rem 2.2rem;
+            border: none;
+            border-radius: 2px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--cream);
+            padding: 0.85rem 2.2rem;
+            border: 1px solid rgba(200, 154, 90, 0.5);
+            border-radius: 2px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .btn-outline:hover { border-color: var(--gold); background: rgba(200, 154, 90, 0.08); }
+
+        /* ── ABOUT ── */
+        #about {
+            background: var(--cream);
+            padding: 7rem 2rem;
+        }
+
+        .tentang {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .tentang > div:first-child {
+            position: relative;
+        }
+
+        .tentang > div:first-child::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px;
+            right: -20px; bottom: -20px;
+            border: 1px solid var(--gold);
+            z-index: 0;
+        }
+
+        .tentang img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 1;
+            filter: grayscale(15%);
+        }
+
+        .bio-ceo .section-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .bio-ceo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: var(--brown-deep);
+            line-height: 1.15;
+            margin-bottom: 0.4rem;
+        }
+
+        .bio-ceo h2 {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--gold);
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+        }
+
+        .bio-ceo .rule {
+            width: 40px; height: 1px;
+            background: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .bio-ceo h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.9;
+        }
+
+        /* ── MENU ── */
+        #menu {
+            background: var(--white);
+            padding: 7rem 2rem;
+        }
+
+        .textmenu {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .textmenu h3 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .textmenu h3::before,
+        .textmenu h3::after {
+            content: '';
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(to right, transparent, var(--gold));
+        }
+
+        .textmenu h3::after {
+            background: linear-gradient(to left, transparent, var(--gold));
+        }
+
+        .menu-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--brown-deep);
+            margin-top: 0.75rem;
+        }
+
+        .baris {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .kopi {
+            background: var(--white);
+            border: 1px solid rgba(168, 120, 68, 0.15);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+        }
+
+        .kopi:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(44, 26, 14, 0.1);
+            border-color: rgba(200, 154, 90, 0.4);
+        }
+
+        .line {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .line > div:first-child {
+            width: 130px;
+            flex-shrink: 0;
+        }
+
+        .line img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .line > div:last-child {
+            padding: 1.25rem 1.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .line h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--brown-deep);
+            margin-bottom: 0.25rem;
+        }
+
+        .line h2 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.03em;
+        }
+
+        .line h2::before { content: 'Rp '; }
+
+        .button-pesan {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 0.75rem;
+        }
+
+        .button-pesan p {
+            background: var(--brown-deep);
+            color: var(--gold);
+            width: 34px; height: 34px;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            margin: 0;
+        }
+
+        .button-pesan p:hover {
+            background: var(--gold);
+            color: var(--brown-deep);
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            background: var(--cream);
+            padding: 7rem 2rem;
+        }
+
+        .text-kontak {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .text-kontak h3 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+
+        .text-kontak h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--brown-deep);
+        }
+
+        .map-kontak {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 420px;
+            border: none;
+            border-radius: 4px;
+            display: block;
+            filter: grayscale(20%);
+        }
+
+        .form-ask {
+            background: var(--white);
+            border: 1px solid rgba(168, 120, 68, 0.15);
+            border-radius: 4px;
+            padding: 2.5rem 2rem;
+        }
+
+        .form-ask .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--brown-deep);
+            margin-bottom: 2rem;
+        }
+
+        .jarak {
+            margin-bottom: 1.25rem;
+        }
+
+        .jarak label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .jarak input,
+        .jarak textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--cream);
+            border: 1px solid rgba(168, 120, 68, 0.2);
+            border-radius: 2px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: border-color 0.2s, background 0.2s;
+            outline: none;
+            appearance: none;
+        }
+
+        .jarak input:focus,
+        .jarak textarea:focus {
+            border-color: var(--gold);
+            background: var(--white);
+        }
+
+        .jarak textarea {
+            height: 110px;
+            resize: vertical;
+        }
+
+        .form-ask button {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--brown-deep);
+            color: var(--gold);
+            border: none;
+            border-radius: 2px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .form-ask button:hover {
+            background: var(--gold);
+            color: var(--brown-deep);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--brown-deep);
+            padding: 4rem 2rem 2rem;
+        }
+
+        #foot {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 3rem;
+            align-items: start;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(200, 154, 90, 0.15);
+        }
+
+        .logo-foot img {
+            height: 48px;
+            object-fit: contain;
+            filter: brightness(0) invert(1) sepia(1) saturate(2) hue-rotate(5deg) brightness(0.8);
+            opacity: 0.85;
+        }
+
+        .logo-foot-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .logo-foot-text span { color: var(--gold); }
+
+        .des-foot h4 {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+        }
+
+        .des-foot p {
+            font-size: 0.85rem;
+            color: rgba(245, 239, 228, 0.5);
+            line-height: 1.8;
+        }
+
+        .sosmed-foot h4 {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .sosmed-foot > p {
+            font-size: 0.85rem;
+            color: rgba(245, 239, 228, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .sosmed-foot .icons {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .sosmed-foot a {
+            color: rgba(245, 239, 228, 0.5);
+            font-size: 1.1rem;
+            text-decoration: none;
+            width: 36px; height: 36px;
+            border: 1px solid rgba(200, 154, 90, 0.2);
+            border-radius: 2px;
+            display: flex; align-items: center; justify-content: center;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .sosmed-foot a:hover {
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.78rem;
+            color: rgba(245, 239, 228, 0.3);
+        }
+
+        /* ── SCROLL ANIMATION ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            ul.nav { display: none; }
+
+            .tentang {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .tentang > div:first-child::before { display: none; }
+
+            .map-kontak {
+                grid-template-columns: 1fr;
+            }
+
+            #foot {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .baris {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="navbar">
+            <div class="logonav">
+                <a href="#deskrip">
+                    <div class="logonav-text">JANJI<span>MANIS<span>Coffee KITA</span></div>
+                </a>
+            </div>
+            <ul class="nav">
+                <li><a href="#deskrip">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="simbol">
+                <a href="cart.html" aria-label="Keranjang"><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="login.html" aria-label="Akun"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- HERO -->
+        <section id="deskrip">
+            <p class="hero-eyebrow">Est. 2024 — Jakarta</p>
+            <h1>JANJI<span class="manis">MANIS Coffee KITA</span></h1>
+            <div class="hero-divider"></div>
+            <h2>"Sebuah masalah sama seperti gula di dalam kopi panas — semakin diaduk, ia perlahan larut dan meninggalkan rasa manis di setiap tegukannya."</h2>
+            <div class="hero-cta">
+                <a href="#menu" class="btn-primary">Lihat Menu</a>
+                <a href="#about" class="btn-outline">Tentang Kami</a>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+            <div class="tentang reveal">
+                <div>
+                    <img src="gambar/CEO_KOPIKITA.jpg" alt="Dede Nurman Bahtiar — Developer">
+                </div>
+                <div class="bio-ceo">
+                    <span class="section-label">About</span>
+                    <h1>Dede Nurman Bahtiar</h1>
+                    <h2>Developer &amp; Founder</h2>
+                    <div class="rule"></div>
+                    <h3>"Kesempurnaan rasa kopi berasal dari rasa pahit di dalamnya. Maka dari itu, kenangan yang pahit pun akan membentuk kita menjadi lebih baik di waktu yang akan datang."</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU -->
+        <section id="menu">
+            <div class="textmenu reveal">
+                <h3>Pilihan Kami</h3>
+                <p class="menu-heading">Menu Unggulan</p>
+            </div>
+            <div class="baris satu reveal">
+
+                <div class="kopi card1">
+                    <div class="line">
+                        <div><img src="gambar/espresso.jpeg" alt="Espresso"></div>
+                        <div>
+                            <div>
+                                <h3>Espresso</h3>
+                                <h2>25.000</h2>
+                            </div>
+                            <div class="button-pesan">
+                                <p title="Tambah ke keranjang"><i class="fa-solid fa-cart-shopping"></i></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kopi card2">
+                    <div class="line">
+                        <div><img src="gambar/double espresso.jpeg" alt="Duo Espresso"></div>
+                        <div>
+                            <div>
+                                <h3>Duo Espresso</h3>
+                                <h2>30.000</h2>
+                            </div>
+                            <div class="button-pesan">
+                                <p title="Tambah ke keranjang"><i class="fa-solid fa-cart-shopping"></i></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kopi card3">
+                    <div class="line">
+                        <div><img src="gambar/latte.jpeg" alt="Latte"></div>
+                        <div>
+                            <div>
+                                <h3>Latte</h3>
+                                <h2>33.000</h2>
+                            </div>
+                            <div class="button-pesan">
+                                <p title="Tambah ke keranjang"><i class="fa-solid fa-cart-shopping"></i></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kopi card4">
+                    <div class="line">
+                        <div><img src="gambar/macchiato.png" alt="Macchiato"></div>
+                        <div>
+                            <div>
+                                <h3>Macchiato</h3>
+                                <h2>33.000</h2>
+                            </div>
+                            <div class="button-pesan">
+                                <p title="Tambah ke keranjang"><i class="fa-solid fa-cart-shopping"></i></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kopi card5">
+                    <div class="line">
+                        <div><img src="gambar/americano.jpg" alt="Americano"></div>
+                        <div>
+                            <div>
+                                <h3>Americano</h3>
+                                <h2>38.000</h2>
+                            </div>
+                            <div class="button-pesan">
+                                <p title="Tambah ke keranjang"><i class="fa-solid fa-cart-shopping"></i></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kopi card6">
+                    <div class="line">
+                        <div><img src="gambar/cappuccino.jpeg" alt="Cappuccino"></div>
+                        <div>
+                            <div>
+                                <h3>Cappuccino</h3>
+                                <h2>28.000</h2>
+                            </div>
+                            <div class="button-pesan">
+                                <p title="Tambah ke keranjang"><i class="fa-solid fa-cart-shopping"></i></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <div class="text-kontak reveal">
+                <h3>Hubungi Kami</h3>
+                <h2>Contact Us</h2>
+            </div>
+            <div class="map-kontak reveal">
+                <div class="kontak map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126903.06361309248!2d106.75906330730241!3d-6.300378436575069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69edcd47c52d19%3A0x927690baf54f75aa!2sKotak%20Coffee%20%40Depok!5e0!3m2!1sid!2sid!4v1731551943851!5m2!1sid!2sid"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Lokasi Janji Manis Coffee Kita">
+                    </iframe>
+                </div>
+
+                <div class="kontak form-ask">
+                    <p class="form-title">Kirim Pesan</p>
+                    <div class="jarak nama">
+                        <label for="field-nama">Nama</label>
+                        <input type="text" id="field-nama" placeholder="Masukkan nama kamu">
+                    </div>
+                    <div class="jarak email">
+                        <label for="field-email">Email</label>
+                        <input type="email" id="field-email" placeholder="contoh@email.com">
+                    </div>
+                    <div class="jarak number">
+                        <label for="field-telp">No. Telepon</label>
+                        <input type="tel" id="field-telp" placeholder="08xx xxxx xxxx">
+                    </div>
+                    <div class="jarak massage">
+                        <label for="field-pesan">Pesan</label>
+                        <textarea id="field-pesan" placeholder="Tuliskan pesanmu di sini..."></textarea>
+                    </div>
+                    <button type="button">Kirim Pesan</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div id="foot">
+            <div class="logo-foot">
+                <div class="logo-foot-text">JANJI<span>MANIS<span>Coffee<span>KITA</span></div>
+            </div>
+            <div class="des-foot">
+                <h4>Lokasi Kami</h4>
+                <p>Jl. Pakubuwono VI No. 107 RT 11/RW 2, Gunung,<br>
+                Kec. Kebayoran Baru, Jakarta Selatan 12120</p>
+            </div>
+            <div class="sosmed-foot">
+                <h4>Dibuat oleh</h4>
+                <p>@Dede Nurman Bahtiar</p>
+                <div class="icons">
+                    <a href="https://www.instagram.com/issa.5_/profilecard/?igsh=MTg3b3d4d2M3MGwxYw==" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/share/18Pt8JJZTq/" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.linkedin.com/in/rois-azzam-a61107330" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="https://github.com/dnb160400" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Janji Manis Coffee Kita. All rights reserved.</p>
+            <p>Crafted with ☕ in Jakarta</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    observer.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
